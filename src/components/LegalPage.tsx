@@ -1,3 +1,5 @@
+import { PawPrint } from "./PetIcons";
+
 type Props = {
   title: string;
   updated: string;
@@ -6,15 +8,15 @@ type Props = {
 
 export default function LegalPage({ title, updated, children }: Props) {
   return (
-    <div className="mx-auto max-w-site px-4 py-12 sm:px-6 lg:px-8">
-      <div className="grid gap-8 lg:grid-cols-12">
-        <header className="lg:col-span-4">
-          <p className="stencil text-trail-deep">Trail office</p>
-          <h1 className="mt-2 font-display text-5xl font-extrabold uppercase leading-none tracking-tight text-coal sm:text-6xl">{title}</h1>
-          <p className="stencil mt-4 text-ink-soft">Last updated {updated}</p>
-        </header>
-        <div className="legal border-2 border-coal bg-paper p-6 text-base leading-relaxed text-ink sm:p-10 lg:col-span-8">{children}</div>
-      </div>
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <header className="text-center">
+        <span className="inline-flex items-center gap-2 rounded-full bg-butter px-3 py-1 text-xs font-bold uppercase tracking-wide text-coal">
+          <PawPrint className="h-3.5 w-3.5 text-trail" /> The small print
+        </span>
+        <h1 className="mt-4 font-display text-5xl font-semibold leading-tight text-coal sm:text-6xl">{title}</h1>
+        <p className="mt-3 text-sm text-ink-soft">Last updated {updated}</p>
+      </header>
+      <div className="legal sticker mt-10 p-6 text-base leading-relaxed text-ink sm:p-10">{children}</div>
     </div>
   );
 }
