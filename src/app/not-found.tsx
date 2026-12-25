@@ -1,22 +1,21 @@
 import Link from "next/link";
-import { CompassIcon } from "@/components/FieldIcons";
+import { PawPrint } from "@/components/PetIcons";
 
 export default function NotFound() {
   return (
-    <div className="grid-paper border-b-2 border-coal">
-      <div className="mx-auto max-w-site px-4 py-24 sm:px-6 lg:px-8">
-        <div className="max-w-2xl border-2 border-coal bg-paper p-8 shadow-hard sm:p-12">
-          <p className="stencil flex items-center gap-2 text-trail-deep">
-            <CompassIcon className="h-4 w-4" /> Off trail · Error 404
-          </p>
-          <h1 className="mt-3 font-display text-6xl font-extrabold uppercase leading-none tracking-tight text-coal">This trail goes nowhere</h1>
-          <p className="mt-4 text-ink-soft">The page you were looking for has wandered off the map. Head back to the trailhead and pick a new route.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/" className="btn-trail">
-              Back to the trailhead
+    <div className="paw-scatter">
+      <div className="mx-auto max-w-site px-4 py-24 text-center sm:px-6 lg:px-8">
+        <div className="sticker mx-auto max-w-2xl p-8 sm:p-12">
+          <PawPrint className="mx-auto h-14 w-14 text-trail" />
+          <p className="mt-4 text-xs font-bold uppercase tracking-wide text-forest">Error 404</p>
+          <h1 className="mt-2 font-display text-5xl font-semibold leading-tight text-coal">This page wandered off</h1>
+          <p className="mt-4 text-ink-soft">We followed the paw prints but could not find it. Let&rsquo;s head back and sniff out something else.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/" className="btn-pop">
+              Back to the shop
             </Link>
-            <Link href="/guides" className="btn-ghost">
-              Field notes
+            <Link href="/guides" className="btn-soft">
+              Read the guides
             </Link>
           </div>
         </div>
