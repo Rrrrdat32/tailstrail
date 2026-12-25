@@ -9,6 +9,7 @@ import { CarIcon, CheckIcon, HomeIcon, PawIcon, SparkIcon, TargetIcon, TrailIcon
 import { getCategory } from "@/data/categories";
 import { getProduct, products, type BestFor } from "@/data/products";
 import { site } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,6 +46,17 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-site px-4 py-12 sm:px-6 lg:px-8">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+            ...(category ? [{ "@type": "ListItem", position: 2, name: category.name, item: site.url + "/category/" + category.slug }] : []),
+            { "@type": "ListItem", position: category ? 3 : 2, name: product.title, item: site.url + "/products/" + product.slug },
+          ],
+        }}
+      />
       <nav aria-label="Breadcrumb" className="text-sm text-ink-soft">
         <Link href="/" className="hover:text-trail">Home</Link>
         <span className="mx-2" aria-hidden="true">/</span>
