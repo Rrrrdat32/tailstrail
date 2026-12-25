@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Providers from "@/components/Providers";
 import { site } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
 
 const display = Nunito({
   subsets: ["latin"],
@@ -42,10 +43,34 @@ export const viewport: Viewport = {
   themeColor: "#114B1A",
 };
 
+const siteLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": site.url + "/#organization",
+    name: site.name,
+    url: site.url,
+    logo: site.url + "/images/tailstrail-logo.png",
+    description: site.description,
+    parentOrganization: { "@type": "Organization", name: site.parent.name, url: site.parent.url },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": site.url + "/#website",
+    name: site.name,
+    url: site.url,
+    description: site.description,
+    inLanguage: "en",
+    publisher: { "@id": site.url + "/#organization" },
+  },
+];
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={display.variable + " " + sans.variable}>
       <body className="min-h-screen bg-sand font-sans text-ink">
+        <JsonLd data={siteLd} />
         <Providers>
           <a
             href="#main"
