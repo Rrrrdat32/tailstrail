@@ -1,111 +1,115 @@
+// Pet switcher and "Build Your Pet's Pack" data. Curated by hand: no live
+// product data, no scraping. Product slugs come from products.ts.
 import type { Product } from "./products";
 
-export type PackModeId = "day-hike" | "road-trip" | "home-base" | "grooming";
-export type KitSlotId = "carry" | "hydration" | "car" | "cleanup";
+export type PetFilter = "all" | "dog" | "cat" | "trail";
 
-export type KitSlot = {
-  id: KitSlotId;
-  label: string;
-  hint: string;
-  /** Product slugs that can fill this slot, in the order the Swap button cycles them. */
-  options: string[];
-};
-
-export type PackMode = {
-  id: PackModeId;
-  label: string;
-  conditions: string;
-  brief: string;
-  picks: Record<KitSlotId, string>;
-  matches: (product: Product) => boolean;
-};
-
-export const kitSlots: KitSlot[] = [
-  {
-    id: "carry",
-    label: "Leash & harness",
-    hint: "How you stay connected",
-    options: ["reflective-no-pull-dog-harness", "hands-free-bungee-running-leash", "soft-sided-pet-travel-carrier"],
-  },
-  {
-    id: "hydration",
-    label: "Hydration & fuel",
-    hint: "Water and rewards on the move",
-    options: ["collapsible-silicone-travel-bowls", "soft-bite-size-training-treats"],
-  },
-  {
-    id: "car",
-    label: "Car protection",
-    hint: "Where the mud ends up",
-    options: ["waterproof-back-seat-cover", "quick-absorb-muddy-paw-door-mat", "reusable-pet-hair-remover-roller"],
-  },
-  {
-    id: "cleanup",
-    label: "Cleanup",
-    hint: "Before anyone reaches the sofa",
-    options: ["unscented-everyday-grooming-wipes", "microfiber-quick-dry-pet-towel", "self-cleaning-slicker-brush"],
-  },
+export const petFilters: { id: PetFilter; label: string; hint: string }[] = [
+  { id: "all", label: "All Pets", hint: "Everything in the shop" },
+  { id: "dog", label: "Dogs", hint: "Picks for dogs of every size" },
+  { id: "cat", label: "Cats", hint: "Cat-friendly picks" },
+  { id: "trail", label: "Trail & Travel", hint: "Walks, hikes and car rides" },
 ];
 
-export const packModes: PackMode[] = [
+export function isPetFilter(value: unknown): value is PetFilter {
+  return value === "all" || value === "dog" || value === "cat" || value === "trail";
+}
+
+/** Does a product belong on the shelf for the chosen pet filter? */
+export function matchesPet(product: Product, filter: PetFilter): boolean {
+  if (filter === "dog") return product.petType === "Dog" || product.petType === "Both";
+  if (filter === "cat") return product.petType === "Cat" || product.petType === "Both";
+  if (filter === "trail")
+    return product.category === "walking-travel" || product.bestFor.includes("Hiking") || product.bestFor.includes("Car rides");
+  return true;
+}
+
+export type PackPet = "dog" | "cat" | "both";
+
+export const packPets: { id: PackPet; label: string }[] = [
+  { id: "dog", label: "Dog" },
+  { id: "cat", label: "Cat" },
+  { id: "both", label: "Dog & Cat" },
+];
+
+export type TripType = "park-walk" | "car-trip" | "home-base" | "grooming-day";
+
+export type Trip = {
+  id: TripType;
+  label: string;
+  tagline: string;
+  /** Product slugs that belong in this pack, in packing order. */
+  picks: string[];
+  /** Free extras worth remembering, not products. */
+  reminders: string[];
+};
+
+export const trips: Trip[] = [
   {
-    id: "day-hike",
-    label: "Day Hike",
-    conditions: "Trail · 2 to 6 hours · mixed weather",
-    brief: "Light kit for a few hours on the trail: a secure harness, water at every stop and a wipe-down at the car.",
-    picks: {
-      carry: "reflective-no-pull-dog-harness",
-      hydration: "collapsible-silicone-travel-bowls",
-      car: "waterproof-back-seat-cover",
-      cleanup: "unscented-everyday-grooming-wipes",
-    },
-    matches: (p) => p.bestFor.includes("Hiking"),
+    id: "park-walk",
+    label: "Park Walk",
+    tagline: "Leash on, water packed, treats in the pocket.",
+    picks: [
+      "reflective-no-pull-dog-harness",
+      "hands-free-bungee-running-leash",
+      "collapsible-silicone-travel-bowls",
+      "soft-bite-size-training-treats",
+      "durable-rubber-chew-toy",
+      "unscented-everyday-grooming-wipes",
+    ],
+    reminders: ["Water for both of you", "Poop bags", "ID tag on the collar"],
   },
   {
-    id: "road-trip",
-    label: "Road Trip",
-    conditions: "Car · long drive · rest stops",
-    brief: "Set up the back seat, keep water within reach and carry small pets safely between stops.",
-    picks: {
-      carry: "soft-sided-pet-travel-carrier",
-      hydration: "collapsible-silicone-travel-bowls",
-      car: "waterproof-back-seat-cover",
-      cleanup: "reusable-pet-hair-remover-roller",
-    },
-    matches: (p) => p.bestFor.includes("Car rides"),
+    id: "car-trip",
+    label: "Car Trip",
+    tagline: "A clean back seat and a calm ride.",
+    picks: [
+      "waterproof-back-seat-cover",
+      "soft-sided-pet-travel-carrier",
+      "collapsible-silicone-travel-bowls",
+      "soft-bite-size-training-treats",
+      "reusable-pet-hair-remover-roller",
+      "microfiber-quick-dry-pet-towel",
+      "unscented-everyday-grooming-wipes",
+    ],
+    reminders: ["Plan stops every couple of hours", "Never leave pets alone in a parked car", "A familiar blanket"],
   },
   {
     id: "home-base",
     label: "Home Base",
-    conditions: "Indoors · rest days · rainy weather",
-    brief: "Where muddy paws come home: a mat at the door, rewards for calm behaviour and a quick brush once the coat is dry.",
-    picks: {
-      carry: "reflective-no-pull-dog-harness",
-      hydration: "soft-bite-size-training-treats",
-      car: "quick-absorb-muddy-paw-door-mat",
-      cleanup: "self-cleaning-slicker-brush",
-    },
-    matches: (p) => p.bestFor.includes("Home"),
+    tagline: "Cozy naps, clean floors, busy brains.",
+    picks: [
+      "supportive-bolster-dog-bed",
+      "round-plush-cat-bed",
+      "quick-absorb-muddy-paw-door-mat",
+      "sliding-treat-puzzle-board",
+      "feather-wand-cat-toy",
+      "durable-rubber-chew-toy",
+    ],
+    reminders: ["A quiet corner for the bed", "Rotate toys each week"],
   },
   {
-    id: "grooming",
-    label: "Grooming",
-    conditions: "Everyday grooming · after the walk",
-    brief: "Everyday grooming only: lift loose hair, dry a wet coat and keep seats clear. No medical products and no health claims.",
-    picks: {
-      carry: "reflective-no-pull-dog-harness",
-      hydration: "collapsible-silicone-travel-bowls",
-      car: "reusable-pet-hair-remover-roller",
-      cleanup: "microfiber-quick-dry-pet-towel",
-    },
-    matches: (p) => p.category === "grooming-care",
+    id: "grooming-day",
+    label: "Grooming Day",
+    tagline: "Brush, wipe, dry, reward.",
+    picks: [
+      "self-cleaning-slicker-brush",
+      "unscented-everyday-grooming-wipes",
+      "microfiber-quick-dry-pet-towel",
+      "reusable-pet-hair-remover-roller",
+      "quick-absorb-muddy-paw-door-mat",
+      "soft-bite-size-training-treats",
+    ],
+    reminders: ["Keep sessions short and calm", "Everyday grooming only: ask a vet about anything health related"],
   },
 ];
 
-export function isPackModeId(value: string): value is PackModeId {
-  return packModes.some((m) => m.id === value);
+export function getTrip(id: string): Trip | undefined {
+  return trips.find((t) => t.id === id);
 }
 
-export function getPackMode(id: PackModeId): PackMode {
-  return packModes.find((m) => m.id === id) ?? packModes[0];
+export function matchesPackPet(product: Product, pet: PackPet): boolean {
+  if (pet === "dog") return product.petType === "Dog" || product.petType === "Both";
+  if (pet === "cat") return product.petType === "Cat" || product.petType === "Both";
+  return true;
 }
