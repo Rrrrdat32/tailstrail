@@ -1,32 +1,39 @@
 import type { Config } from "tailwindcss";
 
-// TailsTrail field-guide tokens. See DESIGN_SYSTEM.md.
+// TailsTrail joyful pet storefront tokens. See DESIGN_SYSTEM.md.
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        forest: { DEFAULT: "#114B1A", deep: "#0B3612", pine: "#0B3612", mist: "#DDE7DE" },
-        trail: { DEFAULT: "#FF5500", deep: "#D94800", glow: "#FFE3D3" },
-        sand: { DEFAULT: "#F6F4EF", deep: "#ECE8DE" },
+        forest: { DEFAULT: "#114B1A", deep: "#0B3612", pine: "#0B3612", mist: "#E3EEE4" },
+        trail: { DEFAULT: "#FF5500", deep: "#D94800", glow: "#FFE6D9" },
+        sand: { DEFAULT: "#FAF9F6", deep: "#F2EEE5" },
         paper: "#FFFFFF",
-        coal: { DEFAULT: "#181C19", soft: "#2A302B" },
-        ink: { DEFAULT: "#181C19", soft: "#4D554F" },
-        line: "#D6D1C4",
+        coal: { DEFAULT: "#1F2421", soft: "#2E3430" },
+        ink: { DEFAULT: "#1F2421", soft: "#555D58" },
+        line: "#E5E0D5",
+        butter: "#FFE7A8",
+        sky: "#D7EBF5",
+        blush: "#FFDCCF",
       },
       fontFamily: {
-        display: ["var(--font-display)", "Arial Narrow", "sans-serif"],
+        display: ["var(--font-display)", "ui-rounded", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        mono: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        site: "84rem",
+        site: "80rem",
+      },
+      borderRadius: {
+        blob: "2rem",
       },
       boxShadow: {
-        hard: "5px 5px 0 0 #181C19",
-        "hard-sm": "3px 3px 0 0 #181C19",
-        "hard-trail": "5px 5px 0 0 #FF5500",
-        "hard-forest": "5px 5px 0 0 #114B1A",
+        pop: "4px 5px 0 0 #1F2421",
+        "pop-sm": "2px 3px 0 0 #1F2421",
+        "pop-trail": "4px 5px 0 0 #FF5500",
+        "pop-forest": "4px 5px 0 0 #114B1A",
+        soft: "0 10px 30px -12px rgba(31, 36, 33, 0.25)",
       },
     },
   },
