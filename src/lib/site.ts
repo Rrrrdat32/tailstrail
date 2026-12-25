@@ -1,9 +1,9 @@
 export const site = {
   name: "TailsTrail",
   domain: "TailsTrail.com",
-  tagline: "Outdoor-ready gear picks for dogs and cats",
+  tagline: "Gear for happy tails on every trail",
   description:
-    "TailsTrail is a friendly, outdoor-inspired guide to pet gear: harnesses, travel kit, beds, toys and everyday grooming picks for dogs and cats, with practical notes and links to Amazon.",
+    "TailsTrail is a joyful dog and cat gear storefront: harnesses, leashes, travel carriers, cozy beds, seat covers, chew toys, treat puzzles and everyday grooming picks for walks, road trips and naps at home, with practical notes, size tags and links to Amazon.",
   // Uses the Vercel URL until a custom domain is attached (see DEPLOY.md).
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
