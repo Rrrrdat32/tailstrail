@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductArt from "@/components/ProductArt";
-import GearTag from "@/components/GearTag";
+import PetCard from "@/components/PetCard";
 import AmazonButton from "@/components/AmazonButton";
 import Disclosure from "@/components/Disclosure";
-import SpecMeter, { SizeChips } from "@/components/SpecMeter";
-import { CarIcon, HomeIcon, SparkIcon, TargetIcon, TrailIcon } from "@/components/Icons";
+import SizeTags from "@/components/SizeTags";
+import PawDivider from "@/components/PawDivider";
+import { CatIcon, DogIcon } from "@/components/PetIcons";
+import { CarIcon, CheckIcon, HomeIcon, SparkIcon, TargetIcon, TrailIcon } from "@/components/Icons";
 import { getCategory } from "@/data/categories";
 import { getProduct, products, type BestFor } from "@/data/products";
-import { getFieldSpec, weightLevel } from "@/data/fieldSpecs";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -20,6 +21,13 @@ const scenarioIcons: Record<BestFor, typeof TrailIcon> = {
   "Car rides": CarIcon,
   Home: HomeIcon,
   Training: TargetIcon,
+};
+
+const scenarioLabel: Record<BestFor, string> = {
+  Hiking: "Walks & hikes",
+  "Car rides": "Car trips",
+  Home: "At home",
+  Training: "Training",
 };
 
 export function generateStaticParams() {
@@ -37,24 +45,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="border-b border-r border-line p-4">
-      <dt className="stencil text-ink-soft">{label}</dt>
-      <dd className="mt-2">{children}</dd>
-    </div>
-  );
-}
-
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
 
   const category = getCategory(product.category);
-  const spec = getFieldSpec(product.slug);
   const related = products.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 3);
-  const petText = product.petType === "Both" ? "Dog + Cat" : product.petType;
+  const petText = product.petType === "Both" ? "Dogs & Cats" : product.petType === "Dog" ? "Dogs" : "Cats";
 
   return (
     <div className="mx-auto max-w-site px-4 py-10 sm:px-6 lg:px-8">
@@ -69,12 +67,12 @@ export default async function ProductPage({ params }: Props) {
           ],
         }}
       />
-      <nav aria-label="Breadcrumb" className="stencil text-ink-soft">
+      <nav aria-label="Breadcrumb" className="text-sm font-bold text-ink-soft">
         <Link href="/" className="hover:text-trail-deep">
-          Trailhead
+          Shop
         </Link>
         <span className="mx-2" aria-hidden="true">
-          /
+          &rsaquo;
         </span>
         {category && (
           <>
@@ -82,124 +80,103 @@ export default async function ProductPage({ params }: Props) {
               {category.name}
             </Link>
             <span className="mx-2" aria-hidden="true">
-              /
+              &rsaquo;
             </span>
           </>
         )}
-        <span className="text-coal">Field sheet</span>
+        <span className="text-coal">{product.title}</span>
       </nav>
 
-      <article className="mt-6 grid border-2 border-coal bg-paper shadow-hard lg:grid-cols-12">
-        <div className="relative border-b-2 border-coal lg:col-span-5 lg:border-b-0 lg:border-r-2">
-          <ProductArt product={product} className="aspect-square h-full w-full" sizes="(max-width: 1024px) 100vw, 40vw" />
+      <article className="mt-6 grid gap-8 lg:grid-cols-12">
+        <div className="relative lg:col-span-6">
+          <div className="overflow-hidden rounded-[2.5rem] border-2 border-coal shadow-pop">
+            <ProductArt product={product} className="aspect-square w-full" sizes="(max-width: 1024px) 100vw, 50vw" />
+          </div>
           {product.badge && (
-            <span className="stencil absolute left-0 top-5 border-2 border-l-0 border-coal bg-trail px-3 py-1.5 text-white">{product.badge}</span>
+            <span className="absolute -top-3 right-6 rotate-3 rounded-xl border-2 border-coal bg-butter px-3 py-1.5 font-display text-sm font-semibold text-coal">
+              {product.badge}
+            </span>
           )}
         </div>
-        <div className="lg:col-span-7">
-          <div className="border-b-2 border-coal p-6 sm:p-8">
-            <p className="stencil text-trail-deep">
-              {category?.name} · {petText}
-            </p>
-            <h1 className="mt-2 font-display text-4xl font-extrabold uppercase leading-none tracking-tight text-coal sm:text-5xl">{product.title}</h1>
-            <p className="mt-4 text-lg leading-relaxed text-ink-soft">{product.note}</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <AmazonButton url={product.amazonUrl} size="lg" />
-              <span className="font-mono text-[11px] text-ink-soft">Prices and availability are set on Amazon.</span>
-            </div>
-            <Disclosure className="mt-5" />
+        <div className="lg:col-span-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-coal bg-forest px-3 py-1 text-xs font-bold text-white">
+              {product.petType !== "Cat" && <DogIcon className="h-4 w-4" />}
+              {product.petType !== "Dog" && <CatIcon className="h-4 w-4" />}
+              For {petText}
+            </span>
+            <span className="rounded-full border-2 border-coal bg-paper px-3 py-1 text-xs font-bold text-coal">{product.priceTier}</span>
+            {category && <span className="text-xs font-bold uppercase tracking-wide text-forest">{category.name}</span>}
           </div>
-          <dl className="grid grid-cols-2 sm:grid-cols-3">
-            <Field label="Weight class">
-              <SpecMeter value={weightLevel(spec.weight)} max={4} label={"Weight class: " + spec.weight} className="w-24" />
-              <span className="mt-1 block font-mono text-xs">{spec.weight}</span>
-            </Field>
-            <Field label="Durability">
-              {spec.durability === 0 ? (
-                <span className="font-mono text-xs">Consumable</span>
-              ) : (
-                <>
-                  <SpecMeter value={spec.durability} max={5} label={"Durability " + spec.durability + " of 5"} className="w-24" />
-                  <span className="mt-1 block font-mono text-xs">{spec.durability}/5</span>
-                </>
-              )}
-            </Field>
-            <Field label="Fits">
-              <SizeChips sizes={spec.sizes} />
-            </Field>
-            <Field label="Packability">
-              <span className="flex flex-wrap gap-1">
-                {spec.packability.map((t) => (
-                  <span key={t} className="border border-coal/30 px-1.5 py-0.5 font-mono text-[10px] uppercase">
-                    {t}
-                  </span>
-                ))}
-              </span>
-            </Field>
-            <Field label="Pet">
-              <span className="font-display text-xl font-bold uppercase">{petText}</span>
-            </Field>
-            <Field label="Price tier">
-              <span className="font-display text-xl font-bold">{product.priceTier}</span>
-            </Field>
-          </dl>
-          <section aria-labelledby="specs-title" className="p-6 sm:p-8">
-            <h2 id="specs-title" className="stencil text-ink-soft">
-              Practical specs
+          <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-coal sm:text-5xl">{product.title}</h1>
+          <p className="mt-4 text-lg leading-relaxed text-ink-soft">{product.note}</p>
+          <div className="mt-5">
+            <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">Size fit</p>
+            <SizeTags product={product} className="mt-2" />
+          </div>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <AmazonButton url={product.amazonUrl} size="lg" />
+            <span className="text-xs text-ink-soft">Prices and availability are set on Amazon.</span>
+          </div>
+          <Disclosure className="mt-5" />
+
+          <section aria-labelledby="specs-title" className="sticker mt-8 p-6">
+            <h2 id="specs-title" className="font-display text-2xl font-semibold text-coal">
+              Good to know
             </h2>
-            <ol className="mt-3 space-y-2">
-              {product.specs.map((s, i) => (
-                <li key={s} className="grid grid-cols-[2rem_minmax(0,1fr)] text-sm leading-relaxed">
-                  <span className="font-mono text-xs font-semibold text-trail-deep">{String(i + 1).padStart(2, "0")}</span>
+            <ul className="mt-4 space-y-2.5">
+              {product.specs.map((s) => (
+                <li key={s} className="flex items-start gap-3 text-sm leading-relaxed text-ink">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-forest text-white">
+                    <CheckIcon className="h-3 w-3" />
+                  </span>
                   {s}
                 </li>
               ))}
-            </ol>
+            </ul>
           </section>
         </div>
       </article>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <section aria-labelledby="best-title" className="border-2 border-coal bg-forest p-6 text-sand contours-dark sm:p-8">
-          <h2 id="best-title" className="font-display text-2xl font-bold uppercase tracking-wide">
+        <section aria-labelledby="best-title" className="rounded-blob border-2 border-coal bg-forest p-6 text-white sm:p-8">
+          <h2 id="best-title" className="font-display text-2xl font-semibold">
             Best for
           </h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             {product.bestFor.map((b) => {
               const Icon = scenarioIcons[b];
               return (
-                <li key={b} className="inline-flex items-center gap-1.5 border border-sand/40 px-2.5 py-1 font-mono text-xs uppercase">
-                  <Icon className="h-4 w-4 text-trail" /> {b}
+                <li key={b} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-sm font-bold">
+                  <Icon className="h-4 w-4 text-butter" /> {scenarioLabel[b]}
                 </li>
               );
             })}
           </ul>
-          <p className="mt-4 text-sm leading-relaxed text-sand/85">{product.bestForNote}</p>
+          <p className="mt-4 text-sm leading-relaxed text-white/85">{product.bestForNote}</p>
         </section>
-        <section aria-labelledby="care-title" className="border-2 border-coal bg-paper p-6 sm:p-8">
-          <h2 id="care-title" className="flex items-center gap-2 font-display text-2xl font-bold uppercase tracking-wide text-coal">
-            <SparkIcon className="h-5 w-5 text-trail" /> Care note
+        <section aria-labelledby="care-title" className="rounded-blob border-2 border-coal bg-paper p-6 sm:p-8">
+          <h2 id="care-title" className="flex items-center gap-2 font-display text-2xl font-semibold text-coal">
+            <SparkIcon className="h-5 w-5 text-trail" /> Looking after it
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-ink">{product.careNote}</p>
-          <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-ink-soft">{site.vetDisclaimer}</p>
+          <p className="mt-4 rounded-2xl bg-forest-mist px-4 py-3 text-xs leading-relaxed text-forest-deep">{site.vetDisclaimer}</p>
         </section>
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-title" className="mt-14">
-          <div className="flex items-end justify-between gap-4 border-b-2 border-coal pb-3">
-            <h2 id="related-title" className="font-display text-4xl font-extrabold uppercase leading-none tracking-tight text-coal">
-              More from {category?.name}
-            </h2>
-          </div>
+        <section aria-labelledby="related-title" className="mt-16">
+          <PawDivider className="!px-0" />
+          <h2 id="related-title" className="mt-8 font-display text-4xl font-semibold leading-tight text-coal">
+            More from {category?.name}
+          </h2>
           <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((p, i) => (
+            {related.map((p) => (
               <li key={p.slug}>
-                <GearTag product={p} index={i} />
+                <PetCard product={p} />
               </li>
             ))}
           </ul>
-          <p className="mt-4 font-mono text-[11px] text-ink-soft">Field ratings are TailsTrail&rsquo;s general packing guide, not manufacturer specifications.</p>
         </section>
       )}
     </div>
