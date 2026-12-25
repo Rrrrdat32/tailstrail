@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Nunito } from "next/font/google";
+import { Barlow_Condensed, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -7,32 +7,40 @@ import Providers from "@/components/Providers";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 
-const display = Nunito({
+const display = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
+  weight: ["600", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });
 
-const sans = Inter({
+const sans = IBM_Plex_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "TailsTrail | Outdoor-ready gear for dogs and cats",
+    default: "TailsTrail | Outdoor field guide to gear for dogs and cats",
     template: "%s | TailsTrail",
   },
   description: site.description,
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: "TailsTrail | Outdoor-ready gear for dogs and cats",
+    title: "TailsTrail | Outdoor field guide to gear for dogs and cats",
     description: site.description,
-    images: [{ url: "/images/tailstrail-logo.png", width: 1536, height: 1024, alt: "TailsTrail" }],
+    images: [{ url: "/images/tailstrail-logo.png", width: 1000, height: 293, alt: "TailsTrail" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -40,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#114B1A",
+  themeColor: "#181C19",
 };
 
 const siteLd = [
@@ -68,13 +76,13 @@ const siteLd = [
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={display.variable + " " + sans.variable}>
+    <html lang="en" className={display.variable + " " + sans.variable + " " + mono.variable}>
       <body className="min-h-screen bg-sand font-sans text-ink">
         <JsonLd data={siteLd} />
         <Providers>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-trail focus:px-4 focus:py-2 focus:font-bold focus:text-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:border-2 focus:border-coal focus:bg-trail focus:px-4 focus:py-2 focus:font-bold focus:text-white"
           >
             Skip to content
           </a>
