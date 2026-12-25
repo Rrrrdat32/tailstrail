@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ProductGrid from "@/components/ProductGrid";
 import Disclosure from "@/components/Disclosure";
-import GuideCard from "@/components/GuideCard";
+import GearLedger from "@/components/GearLedger";
+import GuideIndex from "@/components/GuideIndex";
 import { CategoryIcon } from "@/components/Icons";
 import { categories, getCategory } from "@/data/categories";
 import { getProductsByCategory } from "@/data/products";
@@ -34,56 +34,69 @@ export default async function CategoryPage({ params }: Props) {
 
   const isGuides = category.slug === "editorial-guides";
   const items = getProductsByCategory(category.slug);
+  const number = String(categories.findIndex((c) => c.slug === category.slug) + 1).padStart(2, "0");
 
   return (
-    <div className="mx-auto max-w-site px-4 py-12 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" className="text-sm text-ink-soft">
-        <Link href="/" className="hover:text-trail">Home</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
-        <span className="font-semibold text-forest">{category.name}</span>
-      </nav>
-
-      <header className="mt-6 overflow-hidden rounded-[2rem] bg-forest p-8 text-white shadow-lift sm:p-12">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center">
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-trail ring-1 ring-white/20">
-            <CategoryIcon slug={category.slug} className="h-8 w-8" />
-          </span>
-          <div className="max-w-3xl">
-            <h1 className="font-display text-4xl font-black tracking-tight sm:text-5xl">{category.name}</h1>
-            <p className="mt-3 text-lg leading-relaxed text-white/80">{category.description}</p>
+    <>
+      <header className="grid-paper border-b-2 border-coal">
+        <div className="mx-auto max-w-site px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <nav aria-label="Breadcrumb" className="stencil text-ink-soft">
+            <Link href="/" className="hover:text-trail-deep">
+              Trailhead
+            </Link>
+            <span className="mx-2" aria-hidden="true">
+              /
+            </span>
+            <span className="text-coal">{category.name}</span>
+          </nav>
+          <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="flex items-start gap-5 lg:col-span-8">
+              <span className="font-display text-8xl font-extrabold leading-[0.8] text-trail">{number}</span>
+              <div>
+                <h1 className="font-display text-5xl font-extrabold uppercase leading-none tracking-tight text-coal sm:text-7xl">{category.name}</h1>
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{category.description}</p>
+              </div>
+            </div>
+            <div className="border-2 border-coal bg-paper lg:col-span-4">
+              <div className="flex items-center justify-between border-b-2 border-coal px-4 py-3">
+                <span className="stencil text-ink-soft">{isGuides ? "Field notes" : "Picks on this trail"}</span>
+                <span className="flex items-center gap-2 font-display text-3xl font-extrabold text-coal">
+                  <CategoryIcon slug={category.slug} className="h-6 w-6 text-forest" />
+                  {isGuides ? guides.length : items.length}
+                </span>
+              </div>
+              <ul className="flex flex-wrap gap-1.5 p-4">
+                {category.examples.map((e) => (
+                  <li key={e} className="border border-coal/30 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wide">
+                    {e}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {category.examples.map((e) => (
-            <li key={e} className="rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white ring-1 ring-white/15">
-              {e}
-            </li>
-          ))}
-        </ul>
       </header>
 
-      {isGuides ? (
-        <section className="mt-10">
-          <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">{site.vetDisclaimer}</p>
-          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {guides.map((g) => (
-              <GuideCard key={g.slug} guide={g} />
-            ))}
-          </div>
-        </section>
-      ) : (
-        <section className="mt-10">
-          <Disclosure className="max-w-2xl" />
-          {category.slug === "grooming-care" && (
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
-              Everyday grooming only. {site.vetDisclaimer}
-            </p>
-          )}
-          <div className="mt-6">
-            <ProductGrid products={items} />
-          </div>
-        </section>
-      )}
-    </div>
+      <div className="mx-auto max-w-site px-4 py-12 sm:px-6 lg:px-8">
+        {isGuides ? (
+          <section>
+            <p className="mb-8 max-w-2xl border-l-4 border-forest bg-paper px-4 py-3 text-sm leading-relaxed text-ink-soft">{site.vetDisclaimer}</p>
+            <GuideIndex guides={guides} />
+          </section>
+        ) : (
+          <section aria-label={category.name + " gear ledger"}>
+            <div className="mb-6 grid gap-3 lg:grid-cols-2">
+              <Disclosure />
+              {category.slug === "grooming-care" && (
+                <p className="border-l-4 border-forest bg-paper px-4 py-3 text-sm leading-relaxed text-ink-soft">
+                  <strong className="text-coal">Everyday grooming only.</strong> {site.vetDisclaimer}
+                </p>
+              )}
+            </div>
+            <GearLedger products={items} />
+          </section>
+        )}
+      </div>
+    </>
   );
 }
