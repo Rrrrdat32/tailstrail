@@ -19,13 +19,13 @@ const entries: Entry[] = [
   ...products.map((p) => ({
     href: "/products/" + p.slug,
     title: p.title,
-    kind: "Gear",
+    kind: "Product",
     text: (p.title + " " + p.note + " " + p.petType).toLowerCase(),
   })),
   ...guides.map((g) => ({
     href: "/guides/" + g.slug,
     title: g.title,
-    kind: "Field note",
+    kind: "Guide",
     text: (g.title + " " + g.excerpt).toLowerCase(),
   })),
 ];
@@ -58,14 +58,14 @@ export default function SiteSearch({ tone = "light", onNavigate }: Props) {
       }}
     >
       <label className="sr-only" htmlFor={inputId}>
-        Search gear and field notes
+        Search dog and cat gear and guides
       </label>
       <div
         className={
           "flex items-center gap-2 px-2.5 " +
           (dark
-            ? "h-8 border border-sand/20 bg-coal-soft text-sand focus-within:border-trail"
-            : "h-11 border-2 border-coal bg-paper text-coal focus-within:border-trail")
+            ? "h-9 rounded-full border border-white/25 bg-white/10 text-white focus-within:border-trail"
+            : "h-11 rounded-full border-2 border-coal bg-paper px-4 text-coal focus-within:border-trail")
         }
       >
         <SearchIcon className="h-4 w-4 shrink-0 opacity-70" />
@@ -74,7 +74,7 @@ export default function SiteSearch({ tone = "light", onNavigate }: Props) {
           type="search"
           value={query}
           autoComplete="off"
-          placeholder="Search harness, towel, hike..."
+          placeholder="Search harness, cat bed, towel..."
           onChange={(e) => {
             setQuery(e.target.value);
             setOpen(true);
@@ -86,11 +86,11 @@ export default function SiteSearch({ tone = "light", onNavigate }: Props) {
               e.currentTarget.blur();
             }
           }}
-          className={"w-full bg-transparent font-mono text-xs outline-none " + (dark ? "placeholder:text-sand/40" : "placeholder:text-ink-soft/60")}
+          className={"w-full bg-transparent text-sm outline-none " + (dark ? "placeholder:text-sand/40" : "placeholder:text-ink-soft/60")}
         />
       </div>
       {open && query.trim() !== "" && (
-        <div className="absolute right-0 top-full z-[60] mt-1 w-full min-w-[18rem] border-2 border-coal bg-paper text-coal shadow-hard">
+        <div className="absolute right-0 top-full z-[60] mt-2 w-full min-w-[18rem] overflow-hidden rounded-2xl border-2 border-coal bg-paper text-coal shadow-pop">
           {results.length > 0 ? (
             <ul>
               {results.map((r) => (
@@ -103,7 +103,7 @@ export default function SiteSearch({ tone = "light", onNavigate }: Props) {
               ))}
             </ul>
           ) : (
-            <p className="px-3 py-3 text-sm text-ink-soft">No gear or notes match &ldquo;{query}&rdquo;.</p>
+            <p className="px-3 py-3 text-sm text-ink-soft">No gear or guides match &ldquo;{query}&rdquo;.</p>
           )}
         </div>
       )}
