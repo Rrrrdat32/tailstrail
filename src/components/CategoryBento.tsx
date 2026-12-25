@@ -1,74 +1,90 @@
+import Image from "next/image";
 import Link from "next/link";
-import { productCategories } from "@/data/categories";
+import { categories } from "@/data/categories";
 import { getProductsByCategory } from "@/data/products";
-import { ArrowIcon, CategoryIcon } from "./Icons";
+import { guides } from "@/data/guides";
+import { ArrowIcon, BrushIcon, CategoryIcon, SparkIcon } from "./Icons";
+import { PawPrint } from "./PetIcons";
 
-const tiles: Record<string, { span: string; surface: string; sub: string; chip: string }> = {
-  "walking-travel": { span: "md:col-span-2 md:row-span-2", surface: "bg-forest text-sand contours-dark", sub: "text-sand/80", chip: "border-sand/35" },
-  "home-comfort": { span: "md:col-span-2", surface: "bg-paper text-coal", sub: "text-ink-soft", chip: "border-coal/25" },
-  "training-play": { span: "", surface: "bg-trail text-white", sub: "text-white/90", chip: "border-white/50" },
-  "grooming-care": { span: "", surface: "bg-sand-deep text-coal contours", sub: "text-ink-soft", chip: "border-coal/25" },
+const layout: Record<string, { span: string; tint: string }> = {
+  "walking-travel": { span: "lg:col-span-7", tint: "bg-forest-mist" },
+  "home-comfort": { span: "lg:col-span-5", tint: "bg-butter" },
+  "training-play": { span: "lg:col-span-5", tint: "bg-trail-glow" },
+  "grooming-care": { span: "lg:col-span-7", tint: "bg-sky" },
+  "editorial-guides": { span: "lg:col-span-12", tint: "bg-blush" },
 };
 
-/** Bento board of the four product categories, numbered like trail markers. */
+function GroomingArt() {
+  return (
+    <div className="paw-scatter relative flex h-full items-center justify-center gap-4 bg-sky" aria-hidden="true">
+      {[BrushIcon, SparkIcon, PawPrint].map((Icon, i) => (
+        <span
+          key={i}
+          className={
+            "flex h-20 w-20 items-center justify-center rounded-full border-2 border-coal bg-paper text-forest shadow-pop-sm " +
+            (i === 1 ? "-translate-y-4 rotate-6" : i === 2 ? "translate-y-2 -rotate-6" : "")
+          }
+        >
+          <Icon className="h-9 w-9" />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** The four shops plus the guides, each with a lifestyle image slot. */
 export default function CategoryBento() {
   return (
-    <section aria-labelledby="bento-title" className="mx-auto max-w-site px-4 py-16 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-4 border-b-2 border-coal pb-5 md:flex-row md:items-end">
-        <div>
-          <p className="stencil text-trail-deep">Section 03 · Trail map</p>
-          <h2 id="bento-title" className="mt-2 font-display text-5xl font-extrabold uppercase leading-none tracking-tight text-coal sm:text-6xl">
-            Four trails, one kit
-          </h2>
-        </div>
-        <p className="max-w-md text-ink-soft">
-          Every pick sits in one of four categories. Grooming &amp; Care is everyday grooming only, with no medical or veterinary claims.
-        </p>
-      </div>
-
-      <ul className="mt-8 grid auto-rows-[minmax(16rem,auto)] gap-4 md:grid-cols-4">
-        {productCategories.map((c, i) => {
-          const t = tiles[c.slug] ?? tiles["home-comfort"];
-          const count = getProductsByCategory(c.slug).length;
-          const big = c.slug === "walking-travel";
-          return (
-            <li key={c.slug} className={t.span}>
-              <Link
-                href={"/category/" + c.slug}
-                className={
-                  "group relative flex h-full flex-col justify-between overflow-hidden border-2 border-coal p-6 transition-all hover:-translate-x-1 hover:-translate-y-1 hover:shadow-hard " +
-                  t.surface
-                }
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <span className={"font-display font-extrabold leading-none " + (big ? "text-8xl" : "text-6xl")}>{"0" + (i + 1)}</span>
-                  <span className="flex h-12 w-12 items-center justify-center border-2 border-current">
-                    <CategoryIcon slug={c.slug} className="h-6 w-6" />
-                  </span>
-                </div>
-                <div className="mt-8">
-                  <p className="stencil opacity-80">{count} picks</p>
-                  <h3 className={"mt-1 font-display font-extrabold uppercase leading-none tracking-tight " + (big ? "text-5xl sm:text-6xl" : "text-3xl")}>
-                    {c.name}
-                  </h3>
-                  <p className={"mt-3 leading-relaxed " + t.sub + (big ? " max-w-md text-base" : " text-sm")}>{big ? c.description : c.short}</p>
-                  <ul className="mt-4 flex flex-wrap gap-1.5">
-                    {c.examples.map((e) => (
-                      <li key={e} className={"border px-2 py-0.5 font-mono text-[11px] uppercase tracking-wide " + t.chip}>
-                        {e}
-                      </li>
-                    ))}
-                  </ul>
-                  {c.slug === "grooming-care" && <p className="stencil mt-3 text-forest">Everyday grooming only</p>}
-                  <span className="mt-5 inline-flex items-center gap-2 font-display text-lg font-bold uppercase">
-                    Open trail <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+    <ul className="grid gap-6 lg:grid-cols-12">
+      {categories.map((c) => {
+        const l = layout[c.slug];
+        const isGuides = c.slug === "editorial-guides";
+        const count = isGuides ? guides.length : getProductsByCategory(c.slug).length;
+        return (
+          <li key={c.slug} className={l.span}>
+            <Link
+              href={"/category/" + c.slug}
+              className={
+                "group flex h-full overflow-hidden rounded-blob border-2 border-coal bg-paper shadow-pop transition-all hover:-translate-y-1 hover:shadow-pop-trail " +
+                (isGuides ? "flex-col md:flex-row" : "flex-col")
+              }
+            >
+              <div className={"relative overflow-hidden " + (isGuides ? "aspect-[16/9] md:aspect-auto md:w-1/2" : "aspect-[16/9]") + " " + l.tint}>
+                {c.image ? (
+                  <Image
+                    src={c.image.src}
+                    alt={c.image.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <GroomingArt />
+                )}
+                <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border-2 border-coal bg-paper px-3 py-1 text-xs font-bold text-coal">
+                  <CategoryIcon slug={c.slug} className="h-4 w-4 text-forest" />
+                  {count} {isGuides ? "guides" : "picks"}
+                </span>
+              </div>
+              <div className={"flex flex-1 flex-col p-6 " + (isGuides ? "md:justify-center md:p-10" : "")}>
+                <h3 className="font-display text-3xl font-semibold leading-tight text-coal">{c.name}</h3>
+                <p className="mt-2 text-ink-soft">{c.short}</p>
+                <ul className="mt-4 flex flex-wrap gap-1.5">
+                  {c.examples.map((e) => (
+                    <li key={e} className={"rounded-full border border-coal/25 px-3 py-1 text-xs font-bold text-coal " + l.tint}>
+                      {e}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-auto inline-flex items-center gap-2 pt-6 font-display text-lg font-semibold text-trail-deep">
+                  {isGuides ? "Read the guides" : "Shop " + c.name}
+                  <ArrowIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
