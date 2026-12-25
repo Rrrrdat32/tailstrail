@@ -8,12 +8,14 @@ export default function Disclosure({ className = "", tone = "light" }: Props) {
   return (
     <p
       className={
-        "flex items-start gap-3 border-l-4 border-trail px-4 py-3 text-sm leading-relaxed " +
-        (dark ? "bg-coal-soft text-sand/85 " : "bg-paper text-ink ") +
+        "flex items-start gap-3 rounded-2xl border-2 px-4 py-3 text-sm leading-relaxed " +
+        (dark ? "border-white/15 bg-white/5 text-sand/85 " : "border-coal/15 bg-paper text-ink ") +
         className
       }
     >
-      <span className={"stencil mt-0.5 shrink-0 " + (dark ? "text-trail" : "text-trail-deep")}>Affiliate</span>
+      <span className={"mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide " + (dark ? "bg-trail text-white" : "bg-trail-glow text-trail-deep")}>
+        Affiliate
+      </span>
       <span>
         {site.disclosure}{" "}
         <Link
