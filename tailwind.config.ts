@@ -1,26 +1,32 @@
 import type { Config } from "tailwindcss";
 
+// TailsTrail field-guide tokens. See DESIGN_SYSTEM.md.
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        // TailsTrail palette, taken from the logo
-        forest: { DEFAULT: "#114B1A", pine: "#0B3612", soft: "#E7EFE8" },
-        trail: { DEFAULT: "#FF5500", deep: "#E04B00", soft: "#FFEDE3" },
-        sand: { DEFAULT: "#FAF9F6", deep: "#F1EEE7" },
-        ink: { DEFAULT: "#1F2421", soft: "#4A524D" },
+        forest: { DEFAULT: "#114B1A", deep: "#0B3612", pine: "#0B3612", mist: "#DDE7DE" },
+        trail: { DEFAULT: "#FF5500", deep: "#D94800", glow: "#FFE3D3" },
+        sand: { DEFAULT: "#F6F4EF", deep: "#ECE8DE" },
+        paper: "#FFFFFF",
+        coal: { DEFAULT: "#181C19", soft: "#2A302B" },
+        ink: { DEFAULT: "#181C19", soft: "#4D554F" },
+        line: "#D6D1C4",
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Arial Narrow", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       maxWidth: {
-        site: "80rem",
+        site: "84rem",
       },
       boxShadow: {
-        card: "0 1px 2px rgba(17,75,26,0.06), 0 8px 24px -12px rgba(17,75,26,0.18)",
-        lift: "0 2px 4px rgba(17,75,26,0.08), 0 18px 40px -16px rgba(17,75,26,0.28)",
+        hard: "5px 5px 0 0 #181C19",
+        "hard-sm": "3px 3px 0 0 #181C19",
+        "hard-trail": "5px 5px 0 0 #FF5500",
+        "hard-forest": "5px 5px 0 0 #114B1A",
       },
     },
   },
