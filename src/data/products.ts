@@ -1,0 +1,370 @@
+import type { ProductCategorySlug } from "./categories";
+
+export type PetType = "Dog" | "Cat" | "Both";
+export type PriceTier = "Under $15" | "Under $30" | "Under $60" | "$60+";
+export type Badge = "Trail Pick" | "Editor's Choice" | "Easy Clean";
+export type BestFor = "Hiking" | "Car rides" | "Home" | "Training";
+
+export type Product = {
+  slug: string;
+  title: string;
+  category: ProductCategorySlug;
+  petType: PetType;
+  priceTier: PriceTier;
+  badge?: Badge;
+  /** One or two practical sentences shown on the card. */
+  note: string;
+  /** Short spec lines for the detail page. */
+  specs: string[];
+  bestFor: BestFor[];
+  bestForNote: string;
+  /** Everyday care of the item itself. Never medical advice. */
+  careNote: string;
+  /**
+   * Paste the full Amazon SiteStripe link here (https://amzn.to/... or
+   * https://www.amazon.com/...). Leave "" until you have it: the button
+   * shows a "link coming soon" state instead.
+   */
+  amazonUrl: string;
+  image?: { src: string; alt: string };
+  featured?: boolean;
+  addedAt: string;
+};
+
+export const priceTierOrder: PriceTier[] = ["Under $15", "Under $30", "Under $60", "$60+"];
+
+export const products: Product[] = [
+  // Walking & Travel
+  {
+    slug: "reflective-no-pull-dog-harness",
+    title: "Reflective No-Pull Dog Harness with Front Clip",
+    category: "walking-travel",
+    petType: "Dog",
+    priceTier: "Under $30",
+    badge: "Trail Pick",
+    note: "Front and back leash rings give you two ways to walk, and the reflective trim helps on early starts and late finishes.",
+    specs: [
+      "Front clip for steadier walking, back ring for relaxed strolls",
+      "Four adjustment points for a snug, even fit",
+      "Padded chest panel and reflective stitching",
+      "Top grab handle for stiles and car doors",
+    ],
+    bestFor: ["Hiking", "Training"],
+    bestForNote: "A dependable everyday harness that is just as happy on a woodland trail as on the school run.",
+    careNote: "Hand wash in cool water and air dry. Re-check the fit each season as coats grow and thin.",
+    amazonUrl: "",
+    featured: true,
+    addedAt: "2026-12-25",
+  },
+  {
+    slug: "hands-free-bungee-running-leash",
+    title: "Hands-Free Bungee Running Leash",
+    category: "walking-travel",
+    petType: "Dog",
+    priceTier: "Under $30",
+    note: "Clips around your waist so your hands stay free for poles, a map or a coffee, with a stretch section that softens sudden tugs.",
+    specs: [
+      "Adjustable waist belt with quick-release buckle",
+      "Shock-absorbing bungee section",
+      "Two padded traffic handles",
+      "Reflective stitching along the length",
+    ],
+    bestFor: ["Hiking"],
+    bestForNote: "Made for runners, canicross beginners and hikers who like a hands-free walk.",
+    careNote: "Rinse off mud after use and let it dry fully before coiling it away.",
+    amazonUrl: "",
+    addedAt: "2026-12-25",
+  },
+  {
+    slug: "collapsible-silicone-travel-bowls",
+    title: "Collapsible Silicone Travel Bowls (2-Pack)",
+    category: "walking-travel",
+    petType: "Both",
+    priceTier: "Under $15",
+    badge: "Easy Clean",
+    note: "Fold flat to the size of a coaster and clip to a pack, so water and snacks are ready at every rest stop.",
+    specs: [
+      "Food-grade silicone with a rigid rim",
+      "Folds flat for pockets and day packs",
+      "Carabiner clip included",
+      "Two bowls: one for water, one for food",
+    ],
+    bestFor: ["Hiking", "Car rides"],
+    bestForNote: "A trail staple for day hikes, road trips and long park afternoons.",
+    careNote: "Top-rack dishwasher safe. Dry before folding to keep it fresh.",
+    amazonUrl: "",
+    addedAt: "2026-12-25",
+  },
+  {
+    slug: "soft-sided-pet-travel-carrier",
+    title: "Soft-Sided Pet Travel Carrier",
+    category: "walking-travel",
+    petType: "Cat",
+    priceTier: "Under $60",
+    note: "Mesh panels on three sides for airflow and a view, with a padded shoulder strap and a seat-belt loop for the car.",
+    specs: [
+      "Top and side zip openings",
+      "Removable, washable fleece pad",
+      "Seat-belt strap loop",
+      "Folds flat for storage",
+    ],
+    bestFor: ["Car rides"],
+    bestForNote: "Good for cats and small dogs on car journeys and short trips.",
+    careNote: "Wipe the frame with a damp cloth and machine wash the pad on a gentle cycle.",
+    amazonUrl: "",
+    addedAt: "2026-12-25",
+  },
+
+  // Home & Comfort
+  {
+    slug: "supportive-bolster-dog-bed",
+    title: "Supportive Foam Bolster Dog Bed",
+    category: "home-comfort",
+    petType: "Dog",
+    priceTier: "$60+",
+    badge: "Editor's Choice",
+    note: "A firm foam base with raised sides to lean on, and a cover that zips off for washing after muddy weekends.",
+    specs: [
+      "Foam base with bolstered sides",
+      "Removable, machine-washable cover",
+      "Non-slip underside",
+      "Several sizes from small to extra large",
+    ],
+    bestFor: ["Home"],
+    bestForNote: "A comfortable recovery spot after a long day outdoors.",
+    careNote: "Vacuum weekly and wash the cover cold. Let it dry completely before refitting.",
+    amazonUrl: "",
+    featured: true,
+    addedAt: "2026-12-25",
+  },
+  {
+    slug: "waterproof-back-seat-cover",
+    title: "Waterproof Back Seat Cover with Mesh Window",
+    category: "home-comfort",
+    petType: "Dog",
+    priceTier: "Under $60",
+    badge: "Trail Pick",
+    note: "A hammock-style cover that keeps wet paws and sand off the seats, with a mesh window so your dog can still see you.",
+    specs: [
+      "Waterproof, scratch-resistant layer",
+      "Hammock or bench-seat setup",
+      "Seat-belt openings and headrest straps",
+      "Mesh viewing window",
+    ],
+    bestFor: ["Car rides", "Hiking"],
+    bestForNote: "Made for the drive home from the beach, the lake or a muddy trailhead.",
+    careNote: "Shake out, then wipe or hose down. Air dry rather than tumble dry.",
+    amazonUrl: "",
+    addedAt: "2026-12-25",
+  },
+  {
+    slug: "quick-absorb-muddy-paw-door-mat",
+    title: "Quick-Absorb Muddy Paw Door Mat",
+    category: "home-comfort",
+    petType: "Both",
+    priceTier: "Under $30",
+    badge: "Easy Clean",
+    note: "Soft chenille strands trap water and dirt at the door, and the backing stays put on hard floors.",
+    specs: [
+      "Chenille microfiber surface",
+      "Non-slip rubber backing",
+      "Low profile, so doors open over it",
+      "Machine washable",
+    ],
+    bestFor: ["Home"],
+    bestForNote: "The first stop after every rainy walk.",
+    careNote: "Shake out daily and machine wash cold when it looks tired. Line dry.",
+    amazonUrl: "",
+    addedAt: "2026-12-25",
+  },
+  {
+    slug: "round-plush-cat-bed",
+    title: "Round Plush Donut Cat Bed",
+    category: "home-comfort",
+    petType: "Cat",
+    priceTier: "Under $30",
+    note: "A raised plush rim for curling up and tucking in, sized for cats and small dogs who like to nest.",
+    specs: [
+      "Soft faux-fur surface",
+      "Raised rim for leaning and nesting",
+      "Non-slip base",
+      "Machine washable",
+    ],
+    bestFor: ["Home"],
+    bestForNote: "A cosy corner spot for indoor cats and nap-loving small dogs.",
+    careNote: "Wash on a gentle cycle and fluff the filling by hand while it dries.",
+    amazonUrl: "",
+    addedAt: "2026-12-25",
+  },
+
+  // Training & Play
+  {
+    slug: "durable-rubber-chew-toy",
+    title: "Durable Natural Rubber Chew Toy",
+    category: "training-play",
+    petType: "Dog",
+    priceTier: "Under $15",
+    badge: "Editor's Choice",
+    note: "A tough, bouncy rubber toy with a hollow centre you can stuff with treats to make it last longer.",
+    specs: [
+      "Thick natural rubber",
+      "Hollow centre for stuffing",
+      "Unpredictable bounce for fetch",
+      "Sizes for small to large dogs",
+    ],
+    bestFor: ["Home", "Training"],
+    bestForNote: "Good for quiet time at home and for rewarding calm behaviour.",
+    careNote: "Wash in warm soapy water or the top rack of the dishwasher. Replace it once it shows deep wear.",
+    amazonUrl: "",
+    featured: true,
+    addedAt: "2026-12-25",
+  },
+  {
+    slug: "sliding-treat-puzzle-board",
+    title: "Sliding Treat Puzzle Board",
+    category: "training-play",
+    petType: "Both",
+    priceTier: "Under $30",
+    note: "Sliders, flaps and cups hide treats in different ways, so your pet has to sniff, nudge and think to find them.",
+    specs: [
+      "Several hiding styles on one board",
+      "Non-slip feet",
+      "Wide, stable base",
+      "Easy to refill",
+    ],
+    bestFor: ["Training", "Home"],
+    bestForNote: "A rainy-day brain game when the trail has to wait.",
+    careNote: "Wipe clean after each session. Supervise play and put the board away afterwards.",
+    amazonUrl: "",
+    addedAt: "2026-12-25",
+  },
+  {
+    slug: "soft-bite-size-training-treats",
+    title: "Soft Bite-Size Training Treats",
+    category: "training-play",
+    petType: "Dog",
+    priceTier: "Under $15",
+    badge: "Trail Pick",
+    note: "Small, soft and quick to eat, so you can reward often on a walk without breaking the rhythm.",
+    specs: [
+      "Small soft pieces",
+      "Resealable pouch",
+      "Easy to break smaller",
+      "Fits a treat bag or pocket",
+    ],
+    bestFor: ["Training", "Hiking"],
+    bestForNote: "Handy for recall practice on the trail and short lessons at home.",
+    careNote: "Read the ingredient list for your dog, reseal after use and store somewhere cool and dry.",
+    amazonUrl: "",
+    addedAt: "2026-12-25",
+  },
+  {
+    slug: "feather-wand-cat-toy",
+    title: "Feather Wand Cat Toy with Refills",
+    category: "training-play",
+    petType: "Cat",
+    priceTier: "Under $15",
+    note: "A flexible wand that makes feathers dart and flutter, so play feels like a chase.",
+    specs: [
+      "Flexible wand with a string lead",
+      "Swappable feather and fabric refills",
+      "Lightweight handle",
+      "Stores flat",
+    ],
+    bestFor: ["Home"],
+    bestForNote: "Daily play for indoor cats who need a good chase.",
+    careNote: "Store out of reach after play and replace frayed strings and refills.",
+    amazonUrl: "",
+    addedAt: "2026-12-25",
+  },
+
+  // Grooming & Care
+  {
+    slug: "self-cleaning-slicker-brush",
+    title: "Self-Cleaning Slicker Brush",
+    category: "grooming-care",
+    petType: "Both",
+    priceTier: "Under $30",
+    badge: "Editor's Choice",
+    note: "Fine pins lift loose hair from the coat, and one button pushes it off the brush in a single clean sheet.",
+    specs: [
+      "Fine bent pins for loose undercoat",
+      "Push-button hair release",
+      "Comfort-grip handle",
+      "Works on short and long coats",
+    ],
+    bestFor: ["Home"],
+    bestForNote: "Ten minutes a few times a week keeps hair off the sofa during shedding season.",
+    careNote: "Brush gently with the lie of the coat. Clear the pins after every session.",
+    amazonUrl: "",
+    featured: true,
+    addedAt: "2026-12-25",
+  },
+  {
+    slug: "reusable-pet-hair-remover-roller",
+    title: "Reusable Pet Hair Remover Roller",
+    category: "grooming-care",
+    petType: "Both",
+    priceTier: "Under $30",
+    badge: "Easy Clean",
+    note: "Rolls loose hair off sofas, beds and car seats into a built-in chamber, with no sticky sheets to throw away.",
+    specs: [
+      "Back-and-forth rolling action",
+      "Built-in hair chamber",
+      "No refills or batteries",
+      "Works on fabric and upholstery",
+    ],
+    bestFor: ["Home", "Car rides"],
+    bestForNote: "Quick clean-ups at home and in the car after a trip.",
+    careNote: "Empty the chamber after each use and wipe the roller with a dry cloth.",
+    amazonUrl: "",
+    addedAt: "2026-12-25",
+  },
+  {
+    slug: "unscented-everyday-grooming-wipes",
+    title: "Unscented Everyday Grooming Wipes",
+    category: "grooming-care",
+    petType: "Both",
+    priceTier: "Under $15",
+    badge: "Trail Pick",
+    note: "Thick, soft wipes for a quick clean of paws and coat after a walk, before anyone jumps on the sofa.",
+    specs: [
+      "Large, thick wipes",
+      "Unscented",
+      "Resealable pack",
+      "Fits a glovebox or day pack",
+    ],
+    bestFor: ["Hiking", "Car rides"],
+    bestForNote: "A quick wipe-down at the car before the drive home.",
+    careNote: "For everyday cleaning only. Keep the pack sealed so the wipes stay moist.",
+    amazonUrl: "",
+    addedAt: "2026-12-25",
+  },
+  {
+    slug: "microfiber-quick-dry-pet-towel",
+    title: "Microfiber Quick-Dry Pet Towel",
+    category: "grooming-care",
+    petType: "Dog",
+    priceTier: "Under $30",
+    note: "A thirsty microfiber towel with hand pockets on each end, so you can dry a wet dog fast without chasing them round the room.",
+    specs: [
+      "Absorbent microfiber",
+      "Hand pockets at both ends",
+      "Dries quickly between uses",
+      "Packs small for the car",
+    ],
+    bestFor: ["Hiking", "Home"],
+    bestForNote: "Ideal after rainy walks, lake swims and bath time.",
+    careNote: "Wash without fabric softener so it keeps absorbing well. Air dry or tumble low.",
+    amazonUrl: "",
+    addedAt: "2026-12-25",
+  },
+];
+
+export function getProduct(slug: string): Product | undefined {
+  return products.find((p) => p.slug === slug);
+}
+
+export function getProductsByCategory(slug: string): Product[] {
+  return products.filter((p) => p.category === slug);
+}
