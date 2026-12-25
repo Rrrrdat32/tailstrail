@@ -3,104 +3,113 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { categories } from "@/data/categories";
 import BrandLogo from "./BrandLogo";
-import UtilityBar from "./UtilityBar";
+import PetSwitcher from "./PetSwitcher";
 import SiteSearch from "./SiteSearch";
-import { productCategories } from "@/data/categories";
-import { CloseIcon, MenuIcon } from "./Icons";
+import { CategoryIcon, CloseIcon, MenuIcon } from "./Icons";
+import { PawPrint } from "./PetIcons";
+
+const navLabel: Record<string, string> = {
+  "walking-travel": "Walking & Travel",
+  "home-comfort": "Home & Comfort",
+  "training-play": "Training & Play",
+  "grooming-care": "Grooming & Care",
+  "editorial-guides": "Guides",
+};
 
 export default function Header() {
-  const pathname = usePathname() ?? "/";
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
+  const isActive = (slug: string) =>
+    pathname === "/category/" + slug || (slug === "editorial-guides" && pathname.startsWith("/guides"));
+
   return (
-    <header className="sticky top-0 z-50">
-      <UtilityBar />
-      <div className="border-b-2 border-coal bg-sand">
-        <div className="mx-auto flex h-16 max-w-site items-stretch px-4 sm:px-6 lg:px-8">
-          <Link href="/" aria-label="TailsTrail home" className="flex shrink-0 items-center pr-5 lg:border-r-2 lg:border-coal">
-            <BrandLogo priority className="w-[150px] sm:w-[170px]" />
+    <header className="sticky top-0 z-50 border-b-2 border-coal bg-sand/95 backdrop-blur">
+      <div className="bg-forest text-white">
+        <div className="mx-auto flex max-w-site items-center justify-between gap-4 px-4 py-1.5 text-xs font-bold sm:px-6 lg:px-8">
+          <p className="flex items-center gap-2">
+            <PawPrint className="h-3.5 w-3.5 text-trail" />
+            Walks, road trips &amp; cozy naps for dogs &amp; cats
+          </p>
+          <Link href="/#pack" className="hidden items-center gap-1 text-butter hover:underline sm:inline-flex">
+            Build your pet&rsquo;s pack &rarr;
           </Link>
-
-          <nav aria-label="Gear categories" className="hidden flex-1 lg:flex">
-            <ul className="flex flex-1 items-stretch">
-              {productCategories.map((c, i) => {
-                const active = pathname === "/category/" + c.slug;
-                return (
-                  <li key={c.slug} className="flex flex-1 border-r border-line last:border-r-0">
-                    <Link
-                      href={"/category/" + c.slug}
-                      aria-current={active ? "page" : undefined}
-                      className={
-                        "flex w-full flex-col justify-center px-4 transition-colors " +
-                        (active ? "bg-forest text-sand" : "text-coal hover:bg-sand-deep")
-                      }
-                    >
-                      <span className={"stencil " + (active ? "text-trail" : "text-trail-deep")}>{"0" + (i + 1)}</span>
-                      <span className="font-display text-[17px] font-bold uppercase leading-tight tracking-wide">{c.name}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-
-          <Link
-            href="/guides"
-            className={
-              "ml-auto hidden items-center border-x-2 border-coal px-5 font-display text-lg font-bold uppercase tracking-wide transition-colors lg:flex " +
-              (pathname.startsWith("/guides") ? "bg-trail text-white" : "bg-coal text-sand hover:bg-forest")
-            }
-          >
-            Field notes
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            className="ml-auto flex items-center gap-2 self-center border-2 border-coal bg-paper px-3 py-2 font-display font-bold uppercase lg:hidden"
-          >
-            {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
-            Menu
-          </button>
         </div>
+      </div>
 
-        {open && (
-          <div id="mobile-nav" className="border-t-2 border-coal bg-sand lg:hidden">
-            <div className="mx-auto max-w-site space-y-4 px-4 py-5 sm:px-6">
+      <div className="mx-auto flex max-w-site items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <Link href="/" aria-label="TailsTrail home" className="shrink-0">
+          <BrandLogo priority className="w-36 sm:w-44" />
+        </Link>
+        <nav aria-label="Shop categories" className="hidden flex-1 justify-center xl:flex">
+          <ul className="flex items-center gap-1">
+            {categories.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={c.slug === "editorial-guides" ? "/guides" : "/category/" + c.slug}
+                  aria-current={isActive(c.slug) ? "page" : undefined}
+                  className={
+                    "inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-display text-[15px] font-semibold transition-colors " +
+                    (isActive(c.slug) ? "bg-forest text-white" : "text-coal hover:bg-butter")
+                  }
+                >
+                  <CategoryIcon slug={c.slug} className="h-4 w-4" />
+                  {navLabel[c.slug]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="ml-auto hidden w-64 md:block xl:ml-0">
+          <SiteSearch />
+        </div>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-coal bg-paper md:ml-0 xl:hidden"
+        >
+          {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+        </button>
+      </div>
+
+      <div className="border-t-2 border-coal/10 bg-paper/70">
+        <div className="mx-auto flex max-w-site items-center gap-3 px-4 py-2 sm:px-6 lg:px-8">
+          <span className="hidden shrink-0 text-xs font-bold uppercase tracking-wide text-ink-soft sm:inline">Shop for</span>
+          <PetSwitcher className="no-scrollbar overflow-x-auto py-0.5" label="Shop for" />
+        </div>
+      </div>
+
+      {open && (
+        <div id="mobile-menu" className="border-t-2 border-coal bg-paper xl:hidden">
+          <div className="mx-auto max-w-site space-y-4 px-4 py-5 sm:px-6">
+            <div className="md:hidden">
               <SiteSearch onNavigate={() => setOpen(false)} />
-              <ul className="grid gap-2 sm:grid-cols-2">
-                {productCategories.map((c, i) => (
-                  <li key={c.slug}>
-                    <Link
-                      href={"/category/" + c.slug}
-                      className="flex items-center gap-3 border-2 border-coal bg-paper px-4 py-3 font-display text-lg font-bold uppercase"
-                    >
-                      <span className="stencil text-trail-deep">{"0" + (i + 1)}</span>
-                      {c.name}
-                    </Link>
-                  </li>
-                ))}
-                <li className="sm:col-span-2">
+            </div>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {categories.map((c) => (
+                <li key={c.slug}>
                   <Link
-                    href="/guides"
-                    className="flex items-center justify-between border-2 border-coal bg-coal px-4 py-3 font-display text-lg font-bold uppercase text-sand"
+                    href={c.slug === "editorial-guides" ? "/guides" : "/category/" + c.slug}
+                    className="flex items-center gap-3 rounded-2xl border-2 border-coal/15 px-4 py-3 font-display text-lg font-semibold text-coal hover:border-coal hover:bg-butter"
                   >
-                    Field notes
-                    <span className="stencil text-trail">Checklists</span>
+                    <CategoryIcon slug={c.slug} className="h-5 w-5 text-forest" />
+                    {c.name}
                   </Link>
                 </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </header>
   );
 }
