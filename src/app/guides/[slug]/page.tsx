@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import GearTag from "@/components/GearTag";
+import PetCard from "@/components/PetCard";
 import Disclosure from "@/components/Disclosure";
 import { CheckIcon } from "@/components/Icons";
+import { PawPrint } from "@/components/PetIcons";
 import { getGuide, guides } from "@/data/guides";
 import { products } from "@/data/products";
 import { site } from "@/lib/site";
@@ -67,50 +68,50 @@ export default async function GuidePage({ params }: Props) {
           },
         ]}
       />
-      <header className="grid-paper border-b-2 border-coal">
-        <div className="mx-auto max-w-site px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-          <nav aria-label="Breadcrumb" className="stencil text-ink-soft">
+      <header className="paw-scatter border-b-2 border-coal bg-butter">
+        <div className="mx-auto max-w-4xl px-4 py-12 text-center sm:px-6 lg:py-16">
+          <nav aria-label="Breadcrumb" className="text-sm font-bold text-ink-soft">
             <Link href="/" className="hover:text-trail-deep">
-              Trailhead
+              Shop
             </Link>
             <span className="mx-2" aria-hidden="true">
-              /
+              &rsaquo;
             </span>
             <Link href="/guides" className="hover:text-trail-deep">
-              Field notes
+              Guides
             </Link>
           </nav>
-          <p className="stencil mt-6 inline-block bg-coal px-2 py-1 text-sand">
-            {guide.tag} · {guide.readMinutes} min read
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full border-2 border-coal bg-paper px-3 py-1 text-sm font-bold text-coal">
+            <PawPrint className="h-4 w-4 text-trail" /> {guide.tag} &middot; {guide.readMinutes} min read
           </p>
-          <h1 className="mt-3 max-w-4xl font-display text-5xl font-extrabold uppercase leading-[0.92] tracking-tight text-coal sm:text-7xl">{guide.title}</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">{guide.excerpt}</p>
+          <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-coal sm:text-6xl">{guide.title}</h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-ink">{guide.excerpt}</p>
         </div>
       </header>
 
       <div className="mx-auto grid max-w-site gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8">
         <aside className="lg:col-span-4">
-          <div className="border-2 border-coal bg-paper lg:sticky lg:top-36">
-            <p className="stencil border-b-2 border-coal px-4 py-3 text-ink-soft">On this trail</p>
-            <ol className="p-2">
+          <div className="sticker p-5 lg:sticky lg:top-40">
+            <p className="font-display text-lg font-semibold text-coal">In this guide</p>
+            <ol className="mt-3 space-y-1">
               {guide.sections.map((s, i) => (
                 <li key={s.heading}>
-                  <a href={"#" + slugify(s.heading)} className="grid grid-cols-[2rem_minmax(0,1fr)] px-2 py-2 text-sm hover:bg-sand">
-                    <span className="font-mono text-xs font-semibold text-trail-deep">{String(i + 1).padStart(2, "0")}</span>
+                  <a href={"#" + slugify(s.heading)} className="flex items-start gap-3 rounded-xl px-2 py-2 text-sm hover:bg-butter">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-forest text-xs font-bold text-white">{i + 1}</span>
                     {s.heading}
                   </a>
                 </li>
               ))}
             </ol>
-            <p className="border-t border-line px-4 py-3 text-xs leading-relaxed text-ink-soft">{site.vetDisclaimer}</p>
+            <p className="mt-4 rounded-2xl bg-forest-mist px-3 py-3 text-xs leading-relaxed text-forest-deep">{site.vetDisclaimer}</p>
           </div>
         </aside>
 
-        <div className="lg:col-span-8">
+        <div className="space-y-10 lg:col-span-8">
           {guide.sections.map((s, i) => (
-            <section key={s.heading} id={slugify(s.heading)} className="border-b-2 border-coal py-8 first:pt-0">
-              <h2 className="flex items-baseline gap-3 font-display text-3xl font-bold uppercase leading-tight tracking-wide text-coal">
-                <span className="font-mono text-sm text-trail-deep">{String(i + 1).padStart(2, "0")}</span>
+            <section key={s.heading} id={slugify(s.heading)}>
+              <h2 className="flex items-center gap-3 font-display text-3xl font-semibold leading-tight text-coal">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-trail text-base text-white">{i + 1}</span>
                 {s.heading}
               </h2>
               {s.paragraphs.map((p) => (
@@ -121,8 +122,8 @@ export default async function GuidePage({ params }: Props) {
               {s.list && (
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                   {s.list.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 border border-line bg-paper px-3 py-2.5 text-sm leading-relaxed text-ink">
-                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border-2 border-forest text-forest">
+                    <li key={item} className="flex items-start gap-2.5 rounded-2xl border-2 border-coal/10 bg-paper px-3 py-2.5 text-sm leading-relaxed text-ink">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-forest text-white">
                         <CheckIcon className="h-3 w-3" />
                       </span>
                       {item}
@@ -136,17 +137,16 @@ export default async function GuidePage({ params }: Props) {
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="gear-title" className="border-t-2 border-coal bg-sand-deep">
+        <section aria-labelledby="gear-title" className="border-t-2 border-coal bg-paper">
           <div className="mx-auto max-w-site px-4 py-14 sm:px-6 lg:px-8">
-            <p className="stencil text-trail-deep">Packed for this note</p>
-            <h2 id="gear-title" className="mt-2 font-display text-4xl font-extrabold uppercase leading-none tracking-tight text-coal sm:text-5xl">
-              Gear mentioned here
+            <h2 id="gear-title" className="font-display text-4xl font-semibold leading-tight text-coal">
+              Gear mentioned in this guide
             </h2>
             <Disclosure className="mt-5 max-w-2xl" />
             <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {related.map((p, i) => (
+              {related.map((p) => (
                 <li key={p.slug}>
-                  <GearTag product={p} index={i} />
+                  <PetCard product={p} />
                 </li>
               ))}
             </ul>
