@@ -7,6 +7,7 @@ import { CheckIcon } from "@/components/Icons";
 import { getGuide, guides } from "@/data/guides";
 import { products } from "@/data/products";
 import { site } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,6 +38,29 @@ export default async function GuidePage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-site px-4 py-12 sm:px-6 lg:px-8">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: guide.title,
+            description: guide.excerpt,
+            datePublished: guide.publishedAt,
+            mainEntityOfPage: site.url + "/guides/" + guide.slug,
+            author: { "@type": "Organization", name: site.name, url: site.url },
+            publisher: { "@type": "Organization", name: site.name, url: site.url },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+              { "@type": "ListItem", position: 2, name: "Guides", item: site.url + "/guides" },
+              { "@type": "ListItem", position: 3, name: guide.title, item: site.url + "/guides/" + guide.slug },
+            ],
+          },
+        ]}
+      />
       <nav aria-label="Breadcrumb" className="text-sm text-ink-soft">
         <Link href="/" className="hover:text-trail">Home</Link>
         <span className="mx-2" aria-hidden="true">/</span>
