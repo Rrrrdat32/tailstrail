@@ -45,3 +45,19 @@ export function getFieldSpec(slug: string): FieldSpec {
 export function weightLevel(weight: WeightClass): number {
   return weightScale.indexOf(weight) + 1;
 }
+
+export type SizeTag = "Small" | "Medium" | "Large" | "Cat-Friendly";
+export const sizeTagOrder: SizeTag[] = ["Small", "Medium", "Large", "Cat-Friendly"];
+
+/** Shopper-friendly size tags for the cards: dog sizes plus a cat-friendly flag. */
+export function sizeTags(slug: string, petType: "Dog" | "Cat" | "Both"): SizeTag[] {
+  const sizes = getFieldSpec(slug).sizes;
+  const tags: SizeTag[] = [];
+  if (petType !== "Cat") {
+    if (sizes.includes("XS") || sizes.includes("S")) tags.push("Small");
+    if (sizes.includes("M")) tags.push("Medium");
+    if (sizes.includes("L") || sizes.includes("XL")) tags.push("Large");
+  }
+  if (petType !== "Dog") tags.push("Cat-Friendly");
+  return tags;
+}
