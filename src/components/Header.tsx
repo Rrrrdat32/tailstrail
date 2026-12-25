@@ -34,7 +34,7 @@ export default function Header() {
             (isActive(c.slug) ? "bg-forest text-white" : "text-coal hover:bg-butter")
           }
         >
-          <CategoryIcon slug={c.slug} className="h-4 w-4" />
+          <CategoryIcon slug={c.slug} className={compact ? "hidden h-4 w-4 xl:block" : "h-4 w-4"} />
           {c.name}
         </Link>
       </li>
