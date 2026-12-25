@@ -8,7 +8,7 @@ export type Guide = {
   slug: string;
   title: string;
   excerpt: string;
-  tag: "Trail checklist" | "Packing list" | "Everyday care";
+  tag: "Trail checklist" | "Packing list" | "Everyday care" | "Sizing guide";
   readMinutes: number;
   publishedAt: string;
   sections: GuideSection[];
@@ -209,6 +209,96 @@ export const guides: Guide[] = [
       "self-cleaning-slicker-brush",
       "unscented-everyday-grooming-wipes",
       "reusable-pet-hair-remover-roller",
+    ],
+  },
+  {
+    slug: "cat-travel-packing-checklist",
+    title: "The Cat Travel Packing Checklist",
+    excerpt:
+      "A calm, simple list for taking a cat on a car trip or a visit: the carrier, the comforts from home and the small things that make the day easier.",
+    tag: "Packing list",
+    readMinutes: 5,
+    publishedAt: "2026-12-25",
+    sections: [
+      {
+        heading: "Get the carrier ready early",
+        paragraphs: [
+          "Most cats travel best when the carrier is a familiar object rather than a surprise. Leave it open in a quiet room for a few days before the trip, with a soft blanket inside, so it becomes just another place to nap.",
+          "Check that the zips and clips close properly and that the strap is comfortable on your shoulder before the travel day.",
+        ],
+      },
+      {
+        heading: "The cat packing list",
+        paragraphs: ["Everything below fits in one small tote next to the carrier."],
+        list: [
+          "A soft-sided carrier with good ventilation",
+          "A blanket or towel that smells like home",
+          "Collapsible bowls for water and food",
+          "A small portion of their usual food",
+          "Grooming wipes and a lint or hair roller for the seat",
+          "A favourite toy, such as a feather wand for the stopover",
+          "Your vet's phone number saved in your phone, just in case",
+        ],
+      },
+      {
+        heading: "On the road",
+        paragraphs: [
+          "Secure the carrier so it cannot slide, for example on the floor behind a front seat or belted on the back seat. Keep the car at a comfortable temperature and the music low.",
+          "Never leave a pet alone in a parked car. If your cat seems unwell or very distressed, stop and contact a veterinarian for advice.",
+        ],
+      },
+    ],
+    relatedProducts: [
+      "soft-sided-pet-travel-carrier",
+      "collapsible-silicone-travel-bowls",
+      "reusable-pet-hair-remover-roller",
+      "feather-wand-cat-toy",
+    ],
+  },
+  {
+    slug: "harness-and-carrier-sizing-guide",
+    title: "How to Measure Your Dog or Cat for a Harness or Carrier",
+    excerpt:
+      "A tape measure, two minutes and a few treats: how to take simple measurements so harnesses, beds and carriers fit the first time.",
+    tag: "Sizing guide",
+    readMinutes: 4,
+    publishedAt: "2026-12-25",
+    sections: [
+      {
+        heading: "What you need",
+        paragraphs: [
+          "A soft tape measure (or a piece of string and a ruler), a helper if your pet wriggles, and a few small treats to keep it fun. Measure with your pet standing calmly on all four paws.",
+        ],
+      },
+      {
+        heading: "Measuring for a harness",
+        paragraphs: ["Every brand has its own size chart, so always compare your numbers with the chart on the product listing."],
+        list: [
+          "Chest girth: around the widest part of the rib cage, just behind the front legs",
+          "Neck: around the base of the neck, where a collar would sit",
+          "Leave room for two flat fingers between the strap and your pet",
+          "Between two sizes? Pick the one whose range puts your pet in the middle",
+        ],
+      },
+      {
+        heading: "Measuring for a carrier or bed",
+        paragraphs: [
+          "Measure length from the nose to the base of the tail and height from the floor to the top of the head while sitting. A carrier should let your pet stand up, turn around and lie down comfortably.",
+          "For a bed, watch how your pet likes to sleep. Curlers are happy in a round bed; stretchers need a bed a little longer than their nose-to-tail length.",
+        ],
+      },
+      {
+        heading: "Our size tags",
+        paragraphs: [
+          "On TailsTrail cards, Small, Medium and Large are a quick guide to which dogs a product suits, and Cat-Friendly marks picks that work for cats. They are shortcuts, not a replacement for the size chart on Amazon.",
+        ],
+      },
+    ],
+    relatedProducts: [
+      "reflective-no-pull-dog-harness",
+      "soft-sided-pet-travel-carrier",
+      "supportive-bolster-dog-bed",
+      "round-plush-cat-bed",
     ],
   },
 ];
