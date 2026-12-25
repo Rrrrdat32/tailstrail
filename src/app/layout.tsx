@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { DM_Sans, Fredoka } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -7,40 +7,35 @@ import Providers from "@/components/Providers";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 
-const display = Barlow_Condensed({
+const display = Fredoka({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
 
-const sans = IBM_Plex_Sans({
+const sans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-mono",
-  display: "swap",
-});
+const title = "TailsTrail | Dog & Cat Gear for Walks, Road Trips & Cozy Naps";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "TailsTrail | Outdoor field guide to gear for dogs and cats",
+    default: title,
     template: "%s | TailsTrail",
   },
   description: site.description,
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: "TailsTrail | Outdoor field guide to gear for dogs and cats",
+    title,
     description: site.description,
-    images: [{ url: "/images/tailstrail-logo.png", width: 1000, height: 293, alt: "TailsTrail" }],
+    images: [{ url: "/images/lifestyle/hero-dog-cat.png", width: 1536, height: 1024, alt: "A happy dog and cat on a sunny trail" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -48,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#181C19",
+  themeColor: "#114B1A",
 };
 
 const siteLd = [
@@ -76,13 +71,13 @@ const siteLd = [
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={display.variable + " " + sans.variable + " " + mono.variable}>
+    <html lang="en" className={display.variable + " " + sans.variable}>
       <body className="min-h-screen bg-sand font-sans text-ink">
         <JsonLd data={siteLd} />
         <Providers>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:border-2 focus:border-coal focus:bg-trail focus:px-4 focus:py-2 focus:font-bold focus:text-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:border-2 focus:border-coal focus:bg-trail focus:px-4 focus:py-2 focus:font-bold focus:text-white"
           >
             Skip to content
           </a>
