@@ -1,9 +1,9 @@
 // Manual Amazon SiteStripe links only: no scraping, no PA-API.
-const ALLOWED_HOSTS = ["amazon.com", "amzn.to"];
+const ALLOWED_HOSTS = ["amazon.com", "amzn.to", "link.amazon"];
 
 export const AFFILIATE_REL = "nofollow sponsored noopener noreferrer";
 
-/** True for https links on amazon.com (any subdomain) or amzn.to. */
+/** True for https links on amazon.com (any subdomain), amzn.to or link.amazon. */
 export function isValidAmazonUrl(url?: string | null): boolean {
   if (!url) return false;
   try {
