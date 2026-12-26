@@ -123,6 +123,7 @@ export default function PetPackBuilder() {
               {petLabel} &middot; {current.label}
             </p>
             <p className="mt-1 text-sm text-white/80">{current.tagline}</p>
+            {pack.length > 0 && (
             <ul className="mt-4 space-y-2">
               {pack.map((p) => (
                 <li key={p.slug} className="flex items-start gap-2 text-sm">
@@ -135,6 +136,7 @@ export default function PetPackBuilder() {
                 </li>
               ))}
             </ul>
+            )}
             <p className="mt-4 border-t border-white/20 pt-3 text-xs font-bold uppercase tracking-wide text-butter">Don&rsquo;t forget</p>
             <ul className="mt-2 space-y-1 text-sm text-white/85">
               {current.reminders.map((r) => (
@@ -149,23 +151,15 @@ export default function PetPackBuilder() {
       </div>
 
       <div className="lg:col-span-8">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="font-display text-xl font-semibold text-coal">
-            <span className="text-trail">{pack.length} picks</span> light up for this trip
-          </p>
-          <span className="chip">
-            <PawPrint className="h-3.5 w-3.5 text-trail" /> Faded items are still great, just not for this trip
-          </span>
-        </div>
         <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {pack.map((p) => (
             <li key={p.slug}>
-              <PetCard product={p} state="match" />
+              <PetCard product={p} />
             </li>
           ))}
           {rest.map((p) => (
             <li key={p.slug}>
-              <PetCard product={p} state="dim" />
+              <PetCard product={p} />
             </li>
           ))}
         </ul>
