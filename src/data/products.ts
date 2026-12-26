@@ -33,7 +33,7 @@ export type Product = {
 
 export const priceTierOrder: PriceTier[] = ["Under $15", "Under $30", "Under $60", "$60+"];
 
-export const products: Product[] = [
+const allProducts: Product[] = [
   // Walking & Travel
   {
     slug: "reflective-no-pull-dog-harness",
@@ -1237,6 +1237,9 @@ export const products: Product[] = [
     addedAt: "2026-12-25",
   },
 ];
+
+/** Only products with a real photo are shown on the site; placeholders without one stay hidden. */
+export const products: Product[] = allProducts.filter((p) => Boolean(p.image));
 
 export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
