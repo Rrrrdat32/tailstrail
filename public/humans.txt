@@ -1,0 +1,12 @@
+/* TEAM */
+Site: TailsTrail
+Site URL: https://www.tailstrail.com
+Part of: Ofaba.com
+
+/* SITE */
+About: An editorial dog and cat gear guide with practical notes, size tags and links to Amazon.
+Language: English
+Standards: HTML5, schema.org JSON-LD, llms.txt
+Components: Next.js, React, Tailwind CSS
+Hosting: Vercel
+Last update: 2026-12-26
