@@ -21,7 +21,7 @@ export type Product = {
   /** Everyday care of the item itself. Never medical advice. */
   careNote: string;
   /**
-   * Paste the full Amazon SiteStripe link here (https://amzn.to/... or
+   * Paste the full Amazon SiteStripe link here (https://link.amazon/..., https://amzn.to/... or
    * https://www.amazon.com/...). Leave "" until you have it: the button
    * shows a "link coming soon" state instead.
    */
@@ -37,24 +37,53 @@ export const products: Product[] = [
   // Walking & Travel
   {
     slug: "reflective-no-pull-dog-harness",
-    title: "Reflective No-Pull Dog Harness with Front Clip",
+    title: "PHOEPET No-Pull Reflective Dog Harness with Front Clip & Handle",
     category: "walking-travel",
     petType: "Dog",
     priceTier: "Under $30",
     badge: "Trail Pick",
-    note: "Front and back leash rings give you two ways to walk, and the reflective trim helps on early starts and late finishes.",
+    note: "Three buckles mean it goes on and off without slipping over your dog's head, and the front clip takes the edge off pulling on busy walks.",
     specs: [
-      "Front clip for steadier walking, back ring for relaxed strolls",
-      "Four adjustment points for a snug, even fit",
-      "Padded chest panel and reflective stitching",
-      "Top grab handle for stiles and car doors",
+      "3 buckles (lockable neck buckle, two at the chest): no over-the-head fitting",
+      "2 sturdy metal leash rings: front clip to reduce pulling, back ring for everyday walks",
+      "Reflective material for early mornings and after-dark walks",
+      "Soft top handle for close control and lifting into the car",
+      "Available in XS to XL and 12 colours",
     ],
     bestFor: ["Hiking", "Training"],
-    bestForNote: "A dependable everyday harness that is just as happy on a woodland trail as on the school run.",
-    careNote: "Hand wash in cool water and air dry. Re-check the fit each season as coats grow and thin.",
-    amazonUrl: "",
+    bestForNote: "A great everyday harness for dogs that pull or wriggle out of fiddly over-the-head designs, from the school run to woodland trails.",
+    careNote: "Hand wash in cool water and air dry. Re-check the fit at each buckle every few weeks, especially for growing dogs.",
+    amazonUrl: "https://link.amazon/B0aAoRG8D",
+    image: {
+      src: "/images/products/phoepet-no-pull-dog-harness-pink.png",
+      alt: "PHOEPET pink no-pull dog harness with reflective straps, front clip and top handle",
+    },
     featured: true,
-    addedAt: "2026-12-25",
+    addedAt: "2026-12-26",
+  },
+  {
+    slug: "tug-retractable-dog-leash-16ft",
+    title: "TUG Retractable Dog Leash, 16 ft Tangle-Free Tape",
+    category: "walking-travel",
+    petType: "Dog",
+    priceTier: "Under $30",
+    note: "A 16 ft tape that reels in smoothly from any angle, with a thumb lock to hold your dog close in a second when the path narrows.",
+    specs: [
+      "16 ft tape with 360° tangle-free retraction",
+      "Quick thumb lock and release",
+      "Ergonomic anti-slip handle for long walks",
+      "Heavy-duty internal coil for consistent recoil",
+      "Sizes: Small (under 35 lbs), Medium (under 55 lbs), Large (under 110 lbs)",
+    ],
+    bestFor: ["Hiking"],
+    bestForNote: "Best for open parks, beaches and quiet trails where your dog can sniff around while you keep a steady hand on the lock.",
+    careNote: "Wipe the tape clean and let it dry before retracting. Not for dogs that chew leashes; check the tape for wear regularly.",
+    amazonUrl: "https://link.amazon/A07zDEJKH",
+    image: {
+      src: "/images/products/tug-retractable-dog-leash-white.png",
+      alt: "White TUG retractable dog leash with black anti-slip handle",
+    },
+    addedAt: "2026-12-26",
   },
   {
     slug: "hands-free-bungee-running-leash",
