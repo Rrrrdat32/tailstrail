@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BrandLogo from "./BrandLogo";
+import { CurrentYear } from "./CurrentYear";
 import Disclosure from "./Disclosure";
 import { site } from "@/lib/site";
 import { productCategories } from "@/data/categories";
@@ -26,7 +27,6 @@ function FooterCol({ title, links, className = "" }: { title: string; links: Foo
 }
 
 export default function Footer() {
-  const year = new Date().getFullYear();
   return (
     <footer className="mt-24">
       <div className="paw-track-orange h-8" aria-hidden="true" />
@@ -76,7 +76,7 @@ export default function Footer() {
           <p className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-white/50">
             <span className="flex items-center gap-2">
               <PawPrint className="h-3.5 w-3.5 text-trail" />
-              &copy; {year} {site.name} &middot; {site.domain} &middot;{" "}
+              &copy; <CurrentYear /> {site.name} &middot; {site.domain} &middot;{" "}
               <a href="mailto:deals@ofaba.com" className="text-butter underline-offset-2 hover:underline">deals@ofaba.com</a>
             </span>
             <span>Prices and availability are set on Amazon</span>
